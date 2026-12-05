@@ -1,15 +1,21 @@
-import { test as base } from '@playwright/test'
-import { LoginPage } from '../pages/LoginPage'
+import { test as base } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { InventoryPage } from '../pages/InventoryPage';
 
-export const test = base.extend<{ loginPage: LoginPage }>({
-    
-    loginPage: async ({ page }, use) => {
-        const loginPage = new LoginPage(page)
-        await loginPage.goto()
-        await use(loginPage)
+export const test = base.extend<{
+  loginPage: LoginPage;
+  inventoryPage: InventoryPage;
+}>({
+  loginPage: async ({ page }, use) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.goto();
+    await use(loginPage);
+  },
 
-}
-})
+  inventoryPage: async ({ page }, use) => {
+    const inventoryPage = new InventoryPage(page);
+    await use(inventoryPage);
+  },
+});
 
-export { expect } from '@playwright/test'
-
+export { expect } from '@playwright/test';

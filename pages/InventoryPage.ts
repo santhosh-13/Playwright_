@@ -14,4 +14,11 @@ export class InventoryPage {
   async removeFromCart(itemId: string) {
     await this.page.locator(`[data-test="remove-${itemId}"]`).click();
   }
+
+
+  async sortpage(item:string) {
+    
+    await this.page.locator('.product_sort_container').selectOption({value:item})
+  }
+
 }
